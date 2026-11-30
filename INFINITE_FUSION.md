@@ -32,6 +32,10 @@ Web 已有实时点云视口及内置演示图片入口；接入文生图后，�
 
 详细请求协议、参数边界和服务启动方式参见 [`docs/inference-service-v1.md`](docs/inference-service-v1.md)。
 
+## 本地启动
+
+本项目根目录提供 Makefile：`make dev` 后台启动、`make status` 查看模型 readiness、`make logs` 跟踪日志、`make stop` 优雅停止。默认从 `~/.config/formaspace/inference.env` 读取本机推理令牌；Python 优先使用本项目 `.venv`，若不存在则复用相邻 FormaSpace 项目的 `.venv`。模型权重直接复用 Hugging Face 全局缓存，默认离线加载，不会重复下载。
+
 ## 仓库内容与复制边界
 
 本次复制保留了模型推理代码、FormaSpace 的 HTTP/WebSocket 任务服务、测试、文档、脚本和上游许可文件。未复制源项目的 `.git`、`.venv`、`__pycache__`、`gradio_cache`、`*.egg-info` 和 `.DS_Store`；模型权重需按上游说明另行下载，不在仓库中。
