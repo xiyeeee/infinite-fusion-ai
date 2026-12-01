@@ -30,6 +30,7 @@ Web 首屏提供提示词和示例灵感，先展示生成概念图供用户确�
 - 实时任务事件：`/api/v1/tasks/{taskId}/events`（WebSocket）
 - 服务访问使用 `INFERENCE_API_TOKEN` Bearer 令牌；真实令牌不可提交到仓库。
 - 文生图内部接口：`POST /api/v1/images/generate`，仅 Java 服务通过 Bearer Token 调用。
+- 融合提示词内部接口：`POST /api/v1/fusions/prompt`，请求 `{ "items": ["物品甲", "物品乙"] }`，由 `FusionPromptAgent` 调用智谱对话模型，把 2~3 个物品融合成一条新提示词，仅 Java 服务通过 Bearer Token 调用。
 - 最终模型：任务完成后由 `/api/v1/tasks/{taskId}/result` 返回 GLB；当前 mini 模型只输出几何，不含烘焙贴图。
 - 文生图 Agent 使用 `ZHIPU_API_KEY` 调用 `https://open.bigmodel.cn/api/paas/v4/images/generations`，默认模型为 `cogview-3-flash`。智谱 API Key 只放在 AI 服务 `.env`，不进入浏览器和 Java。
 
@@ -39,7 +40,7 @@ Web 首屏提供提示词和示例灵感，先展示生成概念图供用户确�
 
 本项目根目录提供 Makefile：`make dev` 后台启动、`make status` 查看模型 readiness、`make logs` 跟踪日志、`make stop` 优雅停止。默认从 `~/.config/formaspace/inference.env` 读取本机推理令牌；Python 优先使用本项目 `.venv`，若不存在则复用相邻 FormaSpace 项目的 `.venv`。模型权重直接复用 Hugging Face 全局缓存，默认离线加载，不会重复下载。
 
-首次启用文生图：`cp .env.example .env`，在 `.env` 中填写 `ZHIPU_API_KEY`。Makefile 会自动载入项目 `.env`，也会载入本机的推理令牌配置。不要把 `.env` 提交到仓库。
+首次启用文生图：`cp .env.example .env`，在 `.env` 中填写 `ZHIPU_API_KEY`。融合 Agent 复用同一个 Key，默认使用 `ZHIPU_TEXT_MODEL=glm-4-flash`。Makefile 会自动载入项目 `.env`，也会载入本机的推理令牌配置。不要把 `.env` 提交到仓库。
 
 ## 仓库内容与复制边界
 

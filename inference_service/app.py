@@ -15,6 +15,7 @@ from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from .config import Settings
+from .fusion_agent import FusionPromptAgent, FusionPromptRequest
 from .parameters import TaskParameters
 from .store import ServiceError, TERMINAL, task_path
 from .subscriptions import SlowSubscriber
@@ -71,10 +72,11 @@ def validate_image(data, settings):
         raise ServiceError(422, "INVALID_IMAGE", "图片无法解码、格式不支持或像素超限") from None
 
 
-def create_app(settings=None, engine_factory=None, image_agent=None):
+def create_app(settings=None, engine_factory=None, image_agent=None, fusion_agent=None):
     settings = settings or Settings.from_env()
     manager = TaskManager(settings, engine_factory)
     image_agent = image_agent or TextToImageAgent(settings)
+    fusion_agent = fusion_agent or FusionPromptAgent(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -120,6 +122,10 @@ def create_app(settings=None, engine_factory=None, image_agent=None):
     @app.post("/api/v1/images/generate")
     async def generate_concept_image(request: TextToImageRequest):
         return await image_agent.generate(request.prompt)
+
+    @app.post("/api/v1/fusions/prompt")
+    async def generate_fusion_prompt(request: FusionPromptRequest):
+        return await fusion_agent.fuse(request.items)
 
     @app.post("/api/v1/tasks", status_code=202)
     def submit(taskId: UUID = Form(...), image: UploadFile = File(...), parameters: str = Form("{}")):

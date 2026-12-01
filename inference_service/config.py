@@ -18,6 +18,7 @@ class Settings:
     zhipu_api_key: str = ""
     zhipu_base_url: str = "https://open.bigmodel.cn/api/paas/v4"
     zhipu_image_model: str = "cogview-3-flash"
+    zhipu_text_model: str = "glm-4-flash"
     zhipu_timeout_seconds: float = 180.0
 
     def __post_init__(self):
@@ -40,5 +41,6 @@ class Settings:
             zhipu_api_key=os.environ.get("ZHIPU_API_KEY", ""),
             zhipu_base_url=os.environ.get("ZHIPU_BASE_URL", "https://open.bigmodel.cn/api/paas/v4"),
             zhipu_image_model=os.environ.get("ZHIPU_IMAGE_MODEL", "cogview-3-flash"),
+            zhipu_text_model=os.environ.get("ZHIPU_TEXT_MODEL", "glm-4-flash"),
             zhipu_timeout_seconds=float(os.environ.get("ZHIPU_TIMEOUT_SECONDS", "180")),
         )
