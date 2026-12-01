@@ -281,7 +281,7 @@ class PreviewProbe:
             final_path = self.directory / "final.glb"
             temporary = self.directory / "final.glb.tmp"
             try:
-                mesh.export(temporary, file_type="glb", include_normals=False)
+                mesh.export(temporary, file_type="glb", include_normals=True)
                 temporary.replace(final_path)
             finally:
                 temporary.unlink(missing_ok=True)
