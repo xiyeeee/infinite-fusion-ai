@@ -18,15 +18,19 @@ class Settings:
     zhipu_api_key: str = ""
     zhipu_base_url: str = "https://open.bigmodel.cn/api/paas/v4"
     zhipu_image_model: str = "cogview-3-flash"
-    zhipu_text_model: str = "glm-4-flash"
     zhipu_timeout_seconds: float = 180.0
+    # 融合提示词使用 OpenCode Go 套餐的 OpenAI 兼容对话接口。
+    openai_api_key: str = ""
+    openai_base_url: str = "https://opencode.ai/inference/go/openai/v1"
+    openai_agent_model: str = "deepseek-v4.1-flash"
+    openai_timeout_seconds: float = 180.0
 
     def __post_init__(self):
         if not self.token.strip():
             raise ValueError("INFERENCE_API_TOKEN must be configured")
         if min(self.queue_capacity, self.subscriber_capacity, self.subscriber_limit,
                self.max_upload_bytes, self.max_image_pixels, self.send_timeout,
-               self.zhipu_timeout_seconds) <= 0:
+               self.zhipu_timeout_seconds, self.openai_timeout_seconds) <= 0:
             raise ValueError("Service capacity and limits must be positive")
 
     @classmethod
@@ -41,6 +45,9 @@ class Settings:
             zhipu_api_key=os.environ.get("ZHIPU_API_KEY", ""),
             zhipu_base_url=os.environ.get("ZHIPU_BASE_URL", "https://open.bigmodel.cn/api/paas/v4"),
             zhipu_image_model=os.environ.get("ZHIPU_IMAGE_MODEL", "cogview-3-flash"),
-            zhipu_text_model=os.environ.get("ZHIPU_TEXT_MODEL", "glm-4-flash"),
             zhipu_timeout_seconds=float(os.environ.get("ZHIPU_TIMEOUT_SECONDS", "180")),
+            openai_api_key=os.environ.get("OPENAI_API_KEY", ""),
+            openai_base_url=os.environ.get("OPENAI_BASE_URL", "https://opencode.ai/inference/go/openai/v1"),
+            openai_agent_model=os.environ.get("OPENAI_AGENT_MODEL", "deepseek-v4.1-flash"),
+            openai_timeout_seconds=float(os.environ.get("OPENAI_TIMEOUT_SECONDS", "180")),
         )
