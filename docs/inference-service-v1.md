@@ -29,7 +29,7 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 HF_HUB_OFFLINE=1 .venv/bin/python scripts/inferenc
 | 配置 | 默认 | 说明 |
 | --- | --- | --- |
 | INFERENCE_API_TOKEN | 无，必填 | HTTP / WS 共享 Bearer 令牌 |
-| INFERENCE_STORAGE_ROOT | ~/.formaspace/inference-tasks | 请求元数据、源图、事件、快照、点云、GLB、内部日志 |
+| INFERENCE_STORAGE_ROOT | ~/.infinite-fusion/inference-tasks | 请求元数据、源图、事件、快照、点云、GLB、内部日志 |
 | INFERENCE_DEVICE | mps | 当前实测 MPS；不切换模型 |
 | INFERENCE_QUEUE_CAPACITY | 4 | 等待队列容量，不含正在执行的一项 |
 | INFERENCE_SUBSCRIBER_CAPACITY | 64 | 每订阅者有界缓冲，含线程到 asyncio 的桥接 |

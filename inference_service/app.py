@@ -1,3 +1,4 @@
+# INFINITE FUSION MODIFICATION: Added a narrowly scoped text-to-image Agent endpoint.
 import asyncio
 from contextlib import asynccontextmanager
 import hmac
@@ -17,6 +18,7 @@ from .config import Settings
 from .parameters import TaskParameters
 from .store import ServiceError, TERMINAL, task_path
 from .subscriptions import SlowSubscriber
+from .text_to_image_agent import TextToImageAgent, TextToImageRequest
 from .worker import TaskManager
 
 
@@ -69,9 +71,10 @@ def validate_image(data, settings):
         raise ServiceError(422, "INVALID_IMAGE", "图片无法解码、格式不支持或像素超限") from None
 
 
-def create_app(settings=None, engine_factory=None):
+def create_app(settings=None, engine_factory=None, image_agent=None):
     settings = settings or Settings.from_env()
     manager = TaskManager(settings, engine_factory)
+    image_agent = image_agent or TextToImageAgent(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -81,7 +84,7 @@ def create_app(settings=None, engine_factory=None):
         finally:
             await run_in_threadpool(manager.stop)
 
-    app = FastAPI(title="FormaSpace inference v1", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Infinite Fusion inference v1", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.manager = manager
     app.add_middleware(BodyLimitMiddleware, limit=settings.max_upload_bytes + 65536)
 
@@ -113,6 +116,10 @@ def create_app(settings=None, engine_factory=None):
     async def readyz():
         status = manager.readiness()
         return JSONResponse(status, status_code=200 if status["ready"] else 503)
+
+    @app.post("/api/v1/images/generate")
+    async def generate_concept_image(request: TextToImageRequest):
+        return await image_agent.generate(request.prompt)
 
     @app.post("/api/v1/tasks", status_code=202)
     def submit(taskId: UUID = Form(...), image: UploadFile = File(...), parameters: str = Form("{}")):

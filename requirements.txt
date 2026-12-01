@@ -33,6 +33,7 @@ accelerate
 # Demo only
 gradio
 fastapi
+httpx>=0.27
 uvicorn
 rembg
 onnxruntime
