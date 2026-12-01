@@ -29,8 +29,8 @@ help:
 
 dev:
 	@set -eu; \
-	if [ -f "$(LOCAL_ENV_FILE)" ]; then set -a; . "$(LOCAL_ENV_FILE)"; set +a; fi; \
 	if [ -f "$(ENV_FILE)" ]; then set -a; . "$(ENV_FILE)"; set +a; fi; \
+	if [ -f "$(LOCAL_ENV_FILE)" ]; then set -a; . "$(LOCAL_ENV_FILE)"; set +a; fi; \
 	if [ -z "$${INFERENCE_API_TOKEN:-}" ]; then \
 	  printf '缺少 INFERENCE_API_TOKEN。请配置 %s，或通过环境变量传入。\n' "$(ENV_FILE)" >&2; exit 1; \
 	fi; \

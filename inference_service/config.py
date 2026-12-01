@@ -16,7 +16,7 @@ class Settings:
     max_image_pixels: int = 16_000_000
     send_timeout: float = 10.0
     openai_api_key: str = ""
-    openai_base_url: str = "https://api.openai.com/v1"
+    openai_base_url: str = "https://opencode.ai/inference/openai/v1"
     openai_agent_model: str = "gpt-6.2-astra"
     openai_image_model: str = "gpt-image-2.5-sunburst"
     openai_timeout_seconds: float = 180.0
@@ -39,7 +39,7 @@ class Settings:
             subscriber_capacity=int(os.environ.get("INFERENCE_SUBSCRIBER_CAPACITY", "64")),
             subscriber_limit=int(os.environ.get("INFERENCE_SUBSCRIBER_LIMIT", "32")),
             openai_api_key=os.environ.get("OPENAI_API_KEY", ""),
-            openai_base_url=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
+            openai_base_url=os.environ.get("OPENAI_BASE_URL", "https://opencode.ai/inference/openai/v1"),
             openai_agent_model=os.environ.get("OPENAI_AGENT_MODEL", "gpt-6.2-astra"),
             openai_image_model=os.environ.get("OPENAI_IMAGE_MODEL", "gpt-image-2.5-sunburst"),
             openai_timeout_seconds=float(os.environ.get("OPENAI_TIMEOUT_SECONDS", "180")),

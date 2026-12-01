@@ -30,7 +30,7 @@ Web 首屏提供提示词和示例灵感，先展示生成概念图供用户确�
 - 实时任务事件：`/api/v1/tasks/{taskId}/events`（WebSocket）
 - 服务访问使用 `INFERENCE_API_TOKEN` Bearer 令牌；真实令牌不可提交到仓库。
 - 文生图内部接口：`POST /api/v1/images/generate`，仅 Java 服务通过 Bearer Token 调用。
-- 文生图 Agent 使用 `OPENAI_API_KEY`、`OPENAI_BASE_URL`、`OPENAI_AGENT_MODEL`、`OPENAI_IMAGE_MODEL`；OpenAI 凭据只放在 AI 服务 `.env`，不进入浏览器和 Java。自定义兼容服务还必须支持 Responses API 的 `image_generation` 工具。
+- 文生图 Agent 默认调用 OpenCode Console 的 OpenAI Responses 兼容接口，使用 `OPENAI_API_KEY`、`OPENAI_BASE_URL`、`OPENAI_AGENT_MODEL`、`OPENAI_IMAGE_MODEL`；也可将 Base URL 改为 OpenAI 官方 API。凭据只放在 AI 服务 `.env`，不进入浏览器和 Java。兼容服务还必须支持 Responses API 的 `image_generation` 工具。
 
 详细请求协议、参数边界和服务启动方式参见 [`docs/inference-service-v1.md`](docs/inference-service-v1.md)。
 

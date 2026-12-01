@@ -41,7 +41,7 @@ class TextToImageAgentTests(unittest.TestCase):
         result = asyncio.run(generate())
 
         self.assertEqual("Bearer openai-test-key", captured["authorization"])
-        self.assertEqual("https://api.openai.com/v1/responses", captured["url"])
+        self.assertEqual("https://opencode.ai/inference/openai/v1/responses", captured["url"])
         self.assertIn("唯一职责", captured["payload"]["instructions"])
         self.assertEqual([{"type": "image_generation", "model": "gpt-image-2.5-sunburst",
                            "action": "generate", "size": "1024x1024", "quality": "medium",
