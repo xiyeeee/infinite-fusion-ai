@@ -31,6 +31,7 @@ Web 首屏提供提示词和示例灵感，先展示生成概念图供用户确�
 - 服务访问使用 `INFERENCE_API_TOKEN` Bearer 令牌；真实令牌不可提交到仓库。
 - 文生图内部接口：`POST /api/v1/images/generate`，仅 Java 服务通过 Bearer Token 调用。
 - 融合提示词内部接口：`POST /api/v1/fusions/prompt`，请求 `{ "items": ["物品甲", "物品乙"] }`，由 `FusionPromptAgent` 调用 OpenCode Go 的 OpenAI 兼容对话接口，把 2~3 个物品融合成一条新提示词，仅 Java 服务通过 Bearer Token 调用。
+- 动效方案内部接口：`POST /api/v1/animations/plan`，请求 `{ "prompt": "物品描述" }`，由 `AnimationAgent` 从 66 个动效预设中挑选 2~4 个，返回 `{ preset, effects: [{ id, intensity, speed }] }`，前端用程序化原语播放，不依赖骨骼。
 - 最终模型：任务完成后由 `/api/v1/tasks/{taskId}/result` 返回 GLB；当前 mini 模型只输出几何，不含烘焙贴图。
 - 文生图 Agent 使用 `ZHIPU_API_KEY` 调用 `https://open.bigmodel.cn/api/paas/v4/images/generations`，默认模型为 `cogview-3-flash`。智谱 API Key 只放在 AI 服务 `.env`，不进入浏览器和 Java。
 

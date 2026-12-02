@@ -14,6 +14,7 @@ from PIL import Image
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
+from .animation_agent import AnimationAgent, AnimationRequest
 from .config import Settings
 from .fusion_agent import FusionPromptAgent, FusionPromptRequest
 from .parameters import TaskParameters
@@ -72,11 +73,12 @@ def validate_image(data, settings):
         raise ServiceError(422, "INVALID_IMAGE", "图片无法解码、格式不支持或像素超限") from None
 
 
-def create_app(settings=None, engine_factory=None, image_agent=None, fusion_agent=None):
+def create_app(settings=None, engine_factory=None, image_agent=None, fusion_agent=None, animation_agent=None):
     settings = settings or Settings.from_env()
     manager = TaskManager(settings, engine_factory)
     image_agent = image_agent or TextToImageAgent(settings)
     fusion_agent = fusion_agent or FusionPromptAgent(settings)
+    animation_agent = animation_agent or AnimationAgent(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -126,6 +128,10 @@ def create_app(settings=None, engine_factory=None, image_agent=None, fusion_agen
     @app.post("/api/v1/fusions/prompt")
     async def generate_fusion_prompt(request: FusionPromptRequest):
         return await fusion_agent.fuse(request.items)
+
+    @app.post("/api/v1/animations/plan")
+    async def generate_animation_plan(request: AnimationRequest):
+        return await animation_agent.plan(request.prompt)
 
     @app.post("/api/v1/tasks", status_code=202)
     def submit(taskId: UUID = Form(...), image: UploadFile = File(...), parameters: str = Form("{}")):
